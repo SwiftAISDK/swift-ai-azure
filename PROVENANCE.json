@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "package": "swift-ai-azure",
-  "version": "1.5.0",
-  "releaseID": "weekly-upstream-20261129",
+  "version": "1.5.1",
+  "releaseID": "weekly-upstream-20261206",
   "source": {
-    "commit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
-    "baseCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+    "commit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+    "baseCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
     "workingTree": false,
-    "inputsSHA256": "7b87daacc31cbe46864627971576e9bbc663756ee41617776d89e8f269e36151"
+    "inputsSHA256": "88a3578f186faee06c0e0a35568011f2f5dc3dace80922669b8772a51934a37a"
   },
   "dependencies": [
     {
@@ -29,22 +29,22 @@
   ],
   "changes": [
     {
-      "id": "weekly-upstream-20261129",
-      "notes": "Supports realtime transcription for standard Azure OpenAI Whisper and GPT-4o deployments through the existing transcription selector. WebSocket setup uses the active Azure API key or Entra token. The OpenAI dependency floor carries the current reasoning and large Responses event behavior. Reviewed npm @ai-sdk/azure 4.0.130 to 4.0.133. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
-      "compatibility": "The Azure provider and audio selectors remain compatible. The OpenAI dependency floor must include the Swift release for this pass. The package continues to use its Azure model/deployment routing and separate MAI and Speech APIs."
+      "id": "weekly-upstream-20261206",
+      "notes": "Align the native request identity and keep the existing Azure MAI and OpenAI transcription routing under the stable Swift stream API. Upstream evidence reviewed against @ai-sdk/azure 4.0.138.",
+      "compatibility": "Correctness and wire metadata update within the existing public Swift API."
     }
   ],
   "canonicalDirectory": "Packages/swift-ai-azure",
   "upstream": [
     {
       "name": "@ai-sdk/azure",
-      "reviewedVersion": "4.0.133",
+      "reviewedVersion": "4.0.138",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.azure`, `AzureOpenAIProvider`, `AzureOpenAITools`, `AlibabaProdiaAzureQuiverTests.swift`; 2026-11-29 delta: Docs/Archive/WeeklyUpstreamAudit20261129.json",
+      "evidence": "`AIProviders.azure`, `AzureOpenAIProvider`, `AzureOpenAITools`, `AlibabaProdiaAzureQuiverTests.swift`; 2026-12-06 delta: Docs/Archive/WeeklyUpstreamAudit20261206.json",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-uqxv4kx+N6xCPg1Q6GY2wswhdC30RcGtvs1/i+BSrrgoG0MmNgnw3OGTJo38pWaEISK2dBw/diCfFNxSSxch2g==",
-      "sourceRef": "npm:@ai-sdk/azure@4.0.133",
-      "testRef": "0411a13df36b20bf6c67c82c1056e99d0e48257b",
+      "archiveIntegrity": "sha512-DDWkP4Ls+FWC/1r4/RmujDj59ZUm9kMOaV0xCpfVdeQjZSbDI/QqfgsvRuzmvKRLbYjevUo8WCyViSzUZsJ9Nw==",
+      "sourceRef": "npm:@ai-sdk/azure@4.0.138",
+      "testRef": "768cd3ac4d4940cfe989a32d48dd3701d2ab835e",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "EmbeddingModelV4",
@@ -54,7 +54,7 @@
         "SpeechModelV4",
         "TranscriptionModelV4"
       ],
-      "contractReview": "2026-11-29 examined published source, wire and declaration changes against the exact release test files. See Docs/Archive/WeeklyUpstreamAudit20261129.json for translated cases, unchanged coverage and limits."
+      "contractReview": "Reviewed the published archive and the matching-release behavior delta. The referenced audit records current translations and retained historical coverage limits."
     }
   ],
   "note": "Independent port. Imported test refs and contract review gaps retain their original status; export is not new upstream parity proof.",
@@ -81,7 +81,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-azure/Sources/SwiftAIAzure/AzureAudioModels.swift",
-      "sha256": "2ce33740541626abfba26278a14ec57114fee1e937f0837903beb121db19fe79"
+      "sha256": "7fa438fe18f5a11c07d7ca49acf63d601d9b056fc35e9b47809ebc682749b1a1"
     },
     {
       "canonicalPath": "Packages/swift-ai-azure/Sources/SwiftAIAzure/AzureMAIImageModel.swift",
@@ -93,7 +93,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-azure/Sources/SwiftAIAzure/AzureOpenAIProvider.swift",
-      "sha256": "33125d0ca1ac8ed8615e6525ae6b7b74a0a1226bc1d34b25eb5f9a4c75b46506"
+      "sha256": "bbb2391a59fb3bb1035ab6bc374631b1c4c3952d47b423f7bca2b4ba369c6528"
     },
     {
       "canonicalPath": "Packages/swift-ai-azure/Sources/SwiftAIAzure/AzureOpenAIProviderSettings.swift",
@@ -113,7 +113,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-azure/Tests/SwiftAIAzureTests/AzureProviderTests.swift",
-      "sha256": "9b4bf2a6620e086cb56817671210fa1fd4f1678ddb0d25842974a52164e02df1"
+      "sha256": "9ec0b2e2639f7ea816572af7b110346fb637f112b9a828d0d8208aa3c6e42f29"
     },
     {
       "canonicalPath": "Packages/swift-ai-azure/Tests/SwiftAIAzureTests/AzureSocketTestSupport.swift",
