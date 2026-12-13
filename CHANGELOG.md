@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.5.1
+## 1.5.2
 
-- Align the native request identity and keep the existing Azure MAI and OpenAI transcription routing under the stable Swift stream API. Upstream evidence reviewed against @ai-sdk/azure 4.0.138.
-  Compatibility: Correctness and wire metadata update within the existing public Swift API.
+- Refresh the @ai-sdk/azure request identity to 4.0.142.
+  Compatibility: The version in the provider User-Agent changes. The request body and public API are unchanged.
