@@ -1,50 +1,50 @@
 {
   "schemaVersion": 1,
   "package": "swift-ai-azure",
-  "version": "1.5.2",
-  "releaseID": "weekly-upstream-20261213",
+  "version": "1.6.0",
+  "releaseID": "weekly-upstream-20261226",
   "source": {
-    "commit": "3952c6803df060bf4bbf729b0908717f1228a11b",
-    "baseCommit": "3952c6803df060bf4bbf729b0908717f1228a11b",
+    "commit": "de4bb67254b318779294899983b4e5a98763f260",
+    "baseCommit": "de4bb67254b318779294899983b4e5a98763f260",
     "workingTree": false,
-    "inputsSHA256": "f7b6b85f01b82b790b836c46ecfdfcb546ac740f0ac3cef007baba4143dfd606"
+    "inputsSHA256": "424cac97e85355c293be45c1bcdd3ef6a08b370de9a384694957c29e7a03ae53"
   },
   "dependencies": [
     {
       "package": "swift-ai-core",
-      "from": "1.3.0"
+      "from": "2.0.0"
     },
     {
       "package": "swift-ai-openai",
-      "from": "1.6.0"
+      "from": "1.9.0"
     },
     {
       "package": "swift-ai-openai-compatible",
-      "from": "1.2.0"
+      "from": "1.5.0"
     },
     {
       "package": "swift-ai-deepseek",
-      "from": "1.1.1"
+      "from": "1.4.2"
     }
   ],
   "changes": [
     {
-      "id": "weekly-upstream-20261213",
-      "notes": "Refresh the @ai-sdk/azure request identity to 4.0.142.",
-      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+      "id": "weekly-upstream-20261226",
+      "notes": "Support MAI-Transcribe-2.5 and accept OpenAI cache and image options in Azure requests.",
+      "compatibility": "Retain the existing Swift model interfaces. Requires SwiftAI core 2.0.0."
     }
   ],
   "canonicalDirectory": "Packages/swift-ai-azure",
   "upstream": [
     {
       "name": "@ai-sdk/azure",
-      "reviewedVersion": "4.0.142",
+      "reviewedVersion": "4.0.152",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.azure`, `AzureOpenAIProvider`, `AzureOpenAITools`, `AlibabaProdiaAzureQuiverTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-azure/Porting/map.json and the package test suite. Matching-release comparison for 4.0.142 to 4.0.152.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-d7q+gSKjTPRNrGtzGOsAxtuu8KwY4it21TnD7ZlwykCe2rIBWCoF+BNKO6V9mdFtakQeKhW/MbQUnE4s7N8u5w==",
-      "sourceRef": "npm:@ai-sdk/azure@4.0.142",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-cMNqx+fPasivWax7vqcFF8NLWV6uaiPoiU0rOD7LKyI+NI51FPwS0PVUi/03yaChN6lcoCXsZWwUE97retk4Nw==",
+      "sourceRef": "npm:@ai-sdk/azure@4.0.152",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "EmbeddingModelV4",
@@ -54,7 +54,7 @@
         "SpeechModelV4",
         "TranscriptionModelV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/azure request identity to 4.0.142."
+      "contractReview": "Route MAI-Transcribe-2.5 through Azure Speech with default segment timestamps. Honor cache breakpoints and image details under the Azure and OpenAI keys in Chat and Responses. The removed JavaScript integration test retains its native coverage."
     }
   ],
   "note": "Independent port. Imported test refs and contract review gaps retain their original status; export is not new upstream parity proof.",
@@ -81,7 +81,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-azure/Sources/SwiftAIAzure/AzureAudioModels.swift",
-      "sha256": "8fe454706d3c933c9dfa669eba1e8692cc2667fcab325925a1ddd4641a3c8339"
+      "sha256": "92172c758ccd68aef306ba95ff592c43be48fa3e462a4316763329ec6301f017"
     },
     {
       "canonicalPath": "Packages/swift-ai-azure/Sources/SwiftAIAzure/AzureMAIImageModel.swift",
@@ -93,7 +93,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-azure/Sources/SwiftAIAzure/AzureOpenAIProvider.swift",
-      "sha256": "2cfbd3d6c495b83a8b6df59aa8b209a6b71e20c846ead3c83e437fac77b4162f"
+      "sha256": "3c57941863cbf6f94c9261c33f63a83614e7ed3ecc911a14ca645149467796b7"
     },
     {
       "canonicalPath": "Packages/swift-ai-azure/Sources/SwiftAIAzure/AzureOpenAIProviderSettings.swift",
@@ -113,7 +113,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-azure/Tests/SwiftAIAzureTests/AzureProviderTests.swift",
-      "sha256": "8aea677d854a7392a4f5dcaa94d93ea04d04c8f7951879418728c014d54e5a51"
+      "sha256": "5410b63e0cedccaed1d7b28d0d379a54b250099d80f3583a3ee0315518fffbb2"
     },
     {
       "canonicalPath": "Packages/swift-ai-azure/Tests/SwiftAIAzureTests/AzureSocketTestSupport.swift",
@@ -125,7 +125,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-azure/Tests/SwiftAIAzureTests/ParityAzureTests.swift",
-      "sha256": "0c6cd8f5f68904a40bebf21e2d1dc43ba3adef60b93667d94aef3dab48a8c466"
+      "sha256": "89e28d568c41e0db4a21ecce33509d3db63e55486af281aa73c6c95b18bd755c"
     },
     {
       "canonicalPath": "Packages/swift-ai-azure/Tests/SwiftAIAzureTests/TestSupport.swift",
@@ -137,7 +137,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-azure/Tests/SwiftAIAzureTests/Weekly20261108AzureTests.swift",
-      "sha256": "6e54828f88562043fc1e89642c6ee2cc9ffc93806d7f8d54383f5422bc6ed09b"
+      "sha256": "859ae773f75b34f84b9391bb03e0c62fef18d6c8acc30e7dc173ab35518f2961"
     },
     {
       "canonicalPath": "Packages/swift-ai-azure/Tests/SwiftAIAzureTests/Weekly20261114ImageDownloadTests.swift",

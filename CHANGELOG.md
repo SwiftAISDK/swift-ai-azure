@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.5.2
+## 1.6.0
 
-- Refresh the @ai-sdk/azure request identity to 4.0.142.
-  Compatibility: The version in the provider User-Agent changes. The request body and public API are unchanged.
+- Support MAI-Transcribe-2.5 and accept OpenAI cache and image options in Azure requests.
+  Compatibility: Retain the existing Swift model interfaces. Requires SwiftAI core 2.0.0.

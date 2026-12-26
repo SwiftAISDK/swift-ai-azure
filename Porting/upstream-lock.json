@@ -3,13 +3,13 @@
   "packages": [
     {
       "name": "@ai-sdk/azure",
-      "reviewedVersion": "4.0.142",
+      "reviewedVersion": "4.0.152",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.azure`, `AzureOpenAIProvider`, `AzureOpenAITools`, `AlibabaProdiaAzureQuiverTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-azure/Porting/map.json and the package test suite. Matching-release comparison for 4.0.142 to 4.0.152.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-d7q+gSKjTPRNrGtzGOsAxtuu8KwY4it21TnD7ZlwykCe2rIBWCoF+BNKO6V9mdFtakQeKhW/MbQUnE4s7N8u5w==",
-      "sourceRef": "npm:@ai-sdk/azure@4.0.142",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-cMNqx+fPasivWax7vqcFF8NLWV6uaiPoiU0rOD7LKyI+NI51FPwS0PVUi/03yaChN6lcoCXsZWwUE97retk4Nw==",
+      "sourceRef": "npm:@ai-sdk/azure@4.0.152",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "EmbeddingModelV4",
@@ -19,7 +19,7 @@
         "SpeechModelV4",
         "TranscriptionModelV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/azure request identity to 4.0.142."
+      "contractReview": "Route MAI-Transcribe-2.5 through Azure Speech with default segment timestamps. Honor cache breakpoints and image details under the Azure and OpenAI keys in Chat and Responses. The removed JavaScript integration test retains its native coverage."
     }
   ]
 }
